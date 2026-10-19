@@ -66,32 +66,63 @@ Video Editor Pro processes media through a deterministic, modular 5-phase pipeli
 
 ---
 
+## Phase 3.5: Director Script, Storyboard & Approval Gate
+**Scripts:** `tools/generate_script_storyboard.py`, `studio_server.py`
+
+### Capabilities:
+1. **Crisp Professional Dialogue Formatting**:
+   - Parses Whisper raw transcripts into high-impact, punctuated broadcast lines.
+   - Breaks the video into discrete scenes with exact timestamps (`00:00 – 00:10`).
+   - Assigns conversational pacing tags (e.g. `Strong Hook Delivery`, `Pillar Concept Emphasis`, `Climactic Punchline`).
+2. **Visual Snippet Storyboarding**:
+   - Pairs every dialogue beat with its visual cue (Motion Card preview, 4K B-Roll clip snippet, or centered host camera).
+   - Outputs both machine-readable `storyboard.json` and formatted `DIRECTOR_SCRIPT.md`.
+3. **Pre-Render Confirmation Gate**:
+   - When "Confirm Script Before Render" is enabled in Studio UI, the pipeline pauses after Phase 3.
+   - Displays an approval banner with a direct "Approve & Render Master" button.
+   - Prevents unnecessary multi-minute video rendering until the creator confirms timing and visuals.
+
+---
+
 ## Phase 4: Master Assembly & Mastering
 **Scripts:** `tools/phase4_editor.py`, `tools/render_vertical_master.py`
 
 ### Capabilities:
+- **Universal Dynamic Engine**: Accepts any project name via CLI or API (`python render_vertical_master.py <project_name>`).
 - **Vertical Canvas (1080×1920)**: Builds dual-layer video with ambient blurred background (`gblur=sigma=28`) and centered foreground video (`scale=1080:608`).
 - **B-Roll Cutaways**: Injects smooth Ken Burns pan/zoom camera moves with alpha transitions.
 - **Graphic Overlays**: Overlays RGBA graphic cards via FFmpeg `overlay` filter with fade-in/fade-out expressions.
-- **Kinetic Subtitles**: Burns high-contrast captions in the lower third margin (`y: 1740`).
+- **Kinetic Subtitles**: Burns high-contrast captions in the lower third margin (`MarginV=180` / `y: 1740`).
 - **Broadcast Audio**: Normalizes speech loudness to **-14 LUFS** standard.
 - **Companion 16:9 Master**: Simultaneously renders a 1920×1080 widescreen companion video.
 - **Highlight Shorts**: Extracts 15s–45s standalone shorts into `shorts/`.
+- **Universal Output Folder Sync**: Automatically synchronizes all rendered deliverables to the root `output/<project_name>/` and `renders/<project_name>/`.
+
+---
+
+## 🕸️ Knowledge Graph Architecture (Graphify)
+**Path:** `graphify-out/`
+
+The entire codebase is indexed into a connected knowledge graph using [Graphify](https://github.com/Graphify-Labs/graphify):
+- **143 Nodes & 241 Edges** mapped across 16 core Python and JavaScript modules.
+- **14 Identified Communities** clustering Ingestion, Speech Analysis, Director Planning, B-Roll Sourcing, Motion Graphics, Vertical Mastering, and Studio Server.
+- **Interactive D3 Visualizer**: Hosted live at `http://localhost:8090/graphify-out/graph.html` and bundled in `graphify-out/graph.html`.
 
 ---
 
 ## 📁 Dedicated Project Folder Standard
 
-Every processed video resides in a self-contained directory:
-`agentic-video-studio/renders/<project_name>/`
+Every processed video resides in a self-contained directory under both `output/<project_name>/` and `agentic-video-studio/renders/<project_name>/`:
 
 ```
-agentic-video-studio/renders/<project_name>/
+output/<project_name>/
 ├── full_episode_9x16_vertical.mp4      # Primary 9:16 master (1080×1920)
 ├── full_episode_16x9_horizontal.mp4    # 16:9 widescreen companion
-├── shorts/                             # Highlight reels
+├── shorts/                             # Highlight reels (9:16 & 16:9)
 │   ├── Highlight_1_9x16.mp4
 │   └── Highlight_2_9x16.mp4
+├── storyboard.json                     # Complete timestamped storyboard
+├── DIRECTOR_SCRIPT.md                  # Human-readable broadcast script
 ├── transcript.srt                      # Word-level timestamped captions
 ├── transcript.json                     # Full transcript payload
 ├── edit_plan.json                      # Director edit plan

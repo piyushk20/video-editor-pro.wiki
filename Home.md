@@ -10,10 +10,11 @@ Video Editor Pro is an autonomous, agentic video and podcast production studio b
 
 | Guide | Description |
 | :--- | :--- |
-| **[Architecture & Pipeline](Architecture-&-Phases)** | Complete walkthrough of Phases 0 through 4 and the dedicated project folder standard. |
+| **[Architecture & Pipeline](Architecture-&-Phases)** | Complete walkthrough of Phases 0 through 4, Phase 3.5 Storyboard, and output sync standard. |
 | **[Autonomous B-Roll Engine (Scrapling)](Autonomous-B-Roll-Engine-(Scrapling))** | Zero-API copyright-free B-roll scraping using Scrapling (`D4Vinci/Scrapling`), anti-bot bypass, and aspect ratio filtering. |
 | **[Motion Graphics & Safe Zones](Motion-Graphics-&-Safe-Zones)** | 9:16 vertical composition, speaker face obstruction prevention, and typography standards. |
 | **[Quickstart & CLI Reference](Quickstart-&-CLI-Reference)** | Installation, command-line arguments, phase execution, and troubleshooting. |
+| **[Knowledge Graph (Graphify)](Architecture-&-Phases#%EF%B8%8F-knowledge-graph-architecture-graphify)** | Complete project knowledge graph mapped with Graphify (143 nodes, 241 edges, 14 communities). |
 
 ---
 
@@ -22,16 +23,19 @@ Video Editor Pro is an autonomous, agentic video and podcast production studio b
 1. **📱 9:16 Vertical Master First (1080×1920)**  
    Engineered for modern mobile consumption (TikTok, Instagram Reels, YouTube Shorts). Source footage is automatically styled with an ambient blurred background (`gblur=sigma=28`) and sharp center framing, accompanied by a 16:9 widescreen companion.
 
-2. **🤖 Zero-API Autonomous B-Roll (Powered by Scrapling)**  
+2. **📜 Crisp Director Script & Visual Storyboard**  
+   Transforms Whisper speech transcripts into clean, punctuated broadcast lines broken into scenes with timestamps and visual cues before final rendering.
+
+3. **🤖 Zero-API Autonomous B-Roll (Powered by Scrapling)**  
    Utilizes Karim Shoair's [Scrapling](https://github.com/D4Vinci/Scrapling.git) framework with stealth anti-bot bypass to source commercial-free, high-definition stock footage (Pexels, Coverr) without requiring API keys or subscriptions.
 
-3. **🛡️ Face Obstruction Prevention**  
-   Motion graphics (title cards, lower thirds, key lists, quote callouts) are locked strictly to the upper safe zone (`y: 120–600`), and kinetic captions sit in the lower third margin (`y: 1740`), ensuring the speaker's face is never covered.
+4. **🛡️ Face Obstruction Prevention**  
+   Motion graphics (title cards, lower thirds, key lists, quote callouts) are locked strictly to the upper safe zone (`y: 120–600`), and kinetic captions sit in the lower third margin (`MarginV=180` / `y: 1740`), ensuring the speaker's face is never covered.
 
-4. **📁 Dedicated Project Folder Standard**  
-   Every processed video generates a self-contained project directory in `agentic-video-studio/renders/<project_name>/` containing 100% of the project's deliverables (masters, companion, shorts, SRT, transcripts, edit plan, graphics assets, and delivery report).
+5. **📁 Dedicated Project Folder Standard**  
+   Every processed video generates a self-contained project directory in both `output/<project_name>/` and `agentic-video-studio/renders/<project_name>/` containing 100% of the project's deliverables.
 
-5. **🔊 Broadcast-Grade Audio**  
+6. **🔊 Broadcast-Grade Audio**  
    Mastered to **-14 LUFS** standard with studio noise gating and speech clarity enhancement.
 
 ---
@@ -58,14 +62,19 @@ Video Editor Pro is an autonomous, agentic video and podcast production studio b
    (Scrapling Zero-API B-roll + Motion Cards)
                     │
                     ▼
+   Phase 3.5: Director Storyboard & Gate
+  (Crisp script, visual cues & approval gate)
+                    │
+                    ▼
          Phase 4: Master Assembly
      (Multi-layer FFmpeg + -14 LUFS Audio)
                     │
                     ▼
-   [Dedicated Deliverables Folder]
+   [Dedicated Deliverables Folder: output/<project>/]
    ├── full_episode_9x16_vertical.mp4
    ├── full_episode_16x9_horizontal.mp4
    ├── shorts/
+   ├── storyboard.json & DIRECTOR_SCRIPT.md
    ├── transcript.srt
    └── DELIVERY_REPORT.md
 ```

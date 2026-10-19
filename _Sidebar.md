@@ -7,6 +7,8 @@
 - [Autonomous B-Roll Engine](Autonomous-B-Roll-Engine-(Scrapling))
 - [Motion Graphics & Safe Zones](Motion-Graphics-&-Safe-Zones)
 - [Quickstart & CLI Reference](Quickstart-&-CLI-Reference)
+- [Director Storyboard & Gate](Architecture-&-Phases#phase-35-director-script-storyboard--approval-gate)
+- [Knowledge Graph (Graphify)](Architecture-&-Phases#%EF%B8%8F-knowledge-graph-architecture-graphify)
 
 ---
 
