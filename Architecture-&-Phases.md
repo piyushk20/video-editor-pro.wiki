@@ -4,11 +4,16 @@ Video Editor Pro processes media through a deterministic, modular 5-phase pipeli
 
 ---
 
-## Phase 0: Ingestion & Input Normalization
-**Script:** `tools/phase0_input_handler.py`
+## Phase 0: Ingestion, Normalization & Silence Trimming
+**Scripts:** `tools/phase0_input_handler.py`, `tools/silence_remover.py`
 
 ### Capabilities:
 - Ingests local media (`.mp4`, `.mov`, `.wav`, `.mp3`), audio podcasts, web URLs (YouTube / direct stream), or infographics.
+- **⚡ Autonomous Silence & Pause Trimmer**:
+  - Detects dead air and conversational pauses with FFmpeg `silencedetect` (threshold `-32dB`, `min_silence=0.35s`).
+  - Preserves natural speech cadence with **80ms breath cushion** padding before and after vocal bursts.
+  - Applies **20ms audio micro-crossfades** (`afade=t=in` / `afade=t=out`) across split boundaries to prevent digital clicks/pops.
+  - Trims footage *before* transcription so that all downstream subtitle timestamps, director cues, and B-roll match the tightened timing.
 - Probes media stream properties via `ffmpeg` / `ffprobe`:
   - Width, height, aspect ratio
   - Frame rate (FPS) and video codec
